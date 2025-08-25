@@ -1,0 +1,6 @@
+@_34_A_SignalRBasicDemo_HostAddress = http://localhost:5028
+
+GET {{_34_A_SignalRBasicDemo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,6 @@
+@_31_ErrorHandling_HostAddress = http://localhost:5106
+
+GET {{_31_ErrorHandling_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,6 @@
+@MVCRouting_HostAddress = http://localhost:5099
+
+GET {{MVCRouting_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

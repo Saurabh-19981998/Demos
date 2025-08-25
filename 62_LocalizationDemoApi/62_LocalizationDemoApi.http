@@ -1,0 +1,6 @@
+@_62_LocalizationDemoApi_HostAddress = http://localhost:5011
+
+GET {{_62_LocalizationDemoApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

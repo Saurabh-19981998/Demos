@@ -1,0 +1,6 @@
+@Reduce_Memory_Object_HostAddress = http://localhost:5095
+
+GET {{Reduce_Memory_Object_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

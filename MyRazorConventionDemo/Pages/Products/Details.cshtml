@@ -1,0 +1,10 @@
+﻿@page "/products/details/{id:int?}"
+@model MyRazorConventionDemo.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<h1>Product Details</h1>
+<p>Product ID from @ViewData["Title"]: @Model.Id</p>
+<p>Global Template Value: @Model.GlobalTemplateValue</p>
+<p>Folder Header Check: Check network headers (F12) for 'ProductsFolderHeader'.</p>

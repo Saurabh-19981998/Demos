@@ -1,0 +1,6 @@
+@_25_Miiddleware_Demo_HostAddress = http://localhost:5082
+
+GET {{_25_Miiddleware_Demo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

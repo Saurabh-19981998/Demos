@@ -1,0 +1,6 @@
+@_46_Regex_HostAddress = http://localhost:5062
+
+GET {{_46_Regex_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

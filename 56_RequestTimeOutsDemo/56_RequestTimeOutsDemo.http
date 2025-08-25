@@ -1,0 +1,6 @@
+@_56_RequestTimeOutsDemo_HostAddress = http://localhost:5086
+
+GET {{_56_RequestTimeOutsDemo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

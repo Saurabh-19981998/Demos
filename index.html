@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>SignalR Chat Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        #messagesList {
+            list-style: none;
+            padding: 0;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+            #messagesList li {
+                padding: 5px 0;
+                border-bottom: 1px dotted #eee;
+            }
+
+                #messagesList li:last-child {
+                    border-bottom: none;
+                }
+
+        input[type="text"] {
+            width: 200px;
+            padding: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #0056b3;
+            }
+    </style>
+</head>
+<body>
+    <h1>Simple SignalR Chat</h1>
+
+    <div>
+        <label for="userInput">User:</label>
+        <input type="text" id="userInput" value="Anon">
+    </div>
+    <div>
+        <label for="messageInput">Message:</label>
+        <input type="text" id="messageInput">
+        <button id="sendButton">Send Message</button>
+    </div>
+
+    <hr>
+
+    <h2>Messages</h2>
+    <ul id="messagesList"></ul>
+
+    <script src="https://unpkg.com/@microsoft/signalr/dist/browser/signalr.js"></script>
+
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("https://localhost:7142/chathub") // **IMPORTANT: Replace with your actual API port**
+            .withAutomaticReconnect() // Handles reconnections automatically
+            .build();
+
+        // Disable send button until connection is established
+        document.getElementById("sendButton").disabled = true;
+
+        // Define the client-side method that the server will call
+        connection.on("ReceiveMessage", function (user, message) {
+            const li = document.createElement("li");
+            li.textContent = `${user}: ${message}`;
+            document.getElementById("messagesList").appendChild(li);
+            // Scroll to bottom
+            document.getElementById("messagesList").scrollTop = document.getElementById("messagesList").scrollHeight;
+        });
+
+        connection.start().then(function () {
+            document.getElementById("sendButton").disabled = false;
+            console.log("SignalR Connected!");
+        }).catch(function (err) {
+            return console.error(err.toString());
+        });
+
+        document.getElementById("sendButton").addEventListener("click", function (event) {
+            const user = document.getElementById("userInput").value;
+            const message = document.getElementById("messageInput").value;
+            // Call the SendMessage method on the server-side ChatHub
+            connection.invoke("SendMessage", user, message).catch(function (err) {
+                return console.error(err.toString());
+            });
+            document.getElementById("messageInput").value = ""; // Clear message input
+            event.preventDefault(); // Prevent default form submission
+        });
+    </script>
+</body>
+</html>

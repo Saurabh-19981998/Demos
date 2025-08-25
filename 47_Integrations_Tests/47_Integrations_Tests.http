@@ -1,0 +1,6 @@
+@_47_Integrations_Tests_HostAddress = http://localhost:5142
+
+GET {{_47_Integrations_Tests_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

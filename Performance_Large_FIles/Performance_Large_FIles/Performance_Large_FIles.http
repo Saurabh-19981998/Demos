@@ -1,0 +1,6 @@
+@Performance_Large_FIles_HostAddress = http://localhost:5064
+
+GET {{Performance_Large_FIles_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,6 @@
+@Yes_OpenAPi_HostAddress = http://localhost:5123
+
+GET {{Yes_OpenAPi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

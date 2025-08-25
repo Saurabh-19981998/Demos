@@ -1,0 +1,6 @@
+@_23_MethodsAdvanced_HostAddress = http://localhost:5014
+
+GET {{_23_MethodsAdvanced_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,6 @@
+@_54_CachingDemoApi_HostAddress = http://localhost:5248
+
+GET {{_54_CachingDemoApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
